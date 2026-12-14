@@ -1,0 +1,17 @@
+<!-- Builds FAQPage JSON-LD from your FAQ section. Question elements: [data-faq-q], answer elements: [data-faq-a] (change me). -->
+<script>
+(function () {
+  var qs = document.querySelectorAll('[data-faq-q]');
+  var as = document.querySelectorAll('[data-faq-a]');
+  if (!qs.length || qs.length !== as.length) return;
+  var data = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: [] };
+  qs.forEach(function (q, i) {
+    data.mainEntity.push({ '@type': 'Question', name: q.innerText.trim(),
+      acceptedAnswer: { '@type': 'Answer', text: as[i].innerText.trim() } });
+  });
+  var s = document.createElement('script');
+  s.type = 'application/ld+json';
+  s.textContent = JSON.stringify(data);
+  document.head.appendChild(s);
+})();
+</script>

@@ -1,0 +1,19 @@
+<!-- Lazy-load YouTube/Vimeo embeds. Add the attribute data-lazy-src="VIDEO_EMBED_URL" to an empty div (change me). -->
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  var boxes = document.querySelectorAll('[data-lazy-src]');
+  if (!('IntersectionObserver' in window)) { boxes.forEach(load); return; }
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) { if (e.isIntersecting) { load(e.target); io.unobserve(e.target); } });
+  }, { rootMargin: '200px' });
+  boxes.forEach(function (b) { io.observe(b); });
+  function load(box) {
+    var f = document.createElement('iframe');
+    f.src = box.getAttribute('data-lazy-src');
+    f.setAttribute('allow', 'autoplay; fullscreen; picture-in-picture');
+    f.setAttribute('allowfullscreen', '');
+    f.style.cssText = 'width:100%;height:100%;border:0;';
+    box.appendChild(f);
+  }
+});
+</script>

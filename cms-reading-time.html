@@ -1,0 +1,10 @@
+<!-- Put on the blog Collection template. Rich text wrapper class: .blog-rich-text, output text element: [data-reading-time] (change me). -->
+<script>
+(function () {
+  var body = document.querySelector('.blog-rich-text');
+  var out = document.querySelector('[data-reading-time]');
+  if (!body || !out) return;
+  var words = body.innerText.trim().split(/\s+/).length;
+  out.textContent = Math.max(1, Math.round(words / 225)) + ' min read';
+})();
+</script>

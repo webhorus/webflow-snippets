@@ -1,0 +1,6 @@
+<!-- Opens links to other domains in a new tab, safely. -->
+<script>
+document.querySelectorAll('a[href^="http"]').forEach(function (a) {
+  if (a.hostname !== location.hostname) { a.target = '_blank'; a.rel = 'noopener noreferrer'; }
+});
+</script>

@@ -1,0 +1,4 @@
+/* Paste inside <style> tags in Site settings > Custom code > Head code. Set 90px to your navbar height (change me). */
+html { scroll-behavior: smooth; }
+[id] { scroll-margin-top: 90px; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
